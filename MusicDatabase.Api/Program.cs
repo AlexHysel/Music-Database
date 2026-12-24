@@ -157,4 +157,6 @@ app.MapPost("/signup", async Task<IResult> (UserService users, SignUpRequest req
         return Results.Conflict(result.Error.Message);
 });
 
+app.MapFallbackToFile("index.html");
+
 app.Run();

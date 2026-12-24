@@ -11,7 +11,13 @@ export default defineConfig({
         target: 'http://localhost:5252',
         changeOrigin: true,
         secure: false,
-      }
+      },
+      '/album': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
+      '/artist': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
+      '/track': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
+      '/user': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
+      '/login': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
+      '/signup': { target: 'http://localhost:5252', changeOrigin: true, secure: false },
     }
   }
 })

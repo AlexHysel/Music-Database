@@ -1,6 +1,6 @@
 # Music Database
 
-Music Database is a full-stack music library app for managing artists, albums, tracks, users, and user-generated tags. It combines a .NET API with a lightweight static HTML/CSS/JavaScript frontend and stores everything in PostgreSQL.
+Music Database is a full-stack music library app for managing artists, albums, tracks, users, and user-generated tags. It combines a React and TypeScript frontend with a .NET API and stores everything in PostgreSQL.
 
 Live demo: https://musicdatabase-67o9.onrender.com
 
@@ -29,7 +29,7 @@ Live demo: https://musicdatabase-67o9.onrender.com
 ## Tech Stack
 
 - Backend: ASP.NET Core on .NET 10
-- Frontend: HTML, CSS, JavaScript
+- Frontend: React, TypeScript, Vite, CSS
 - Database: PostgreSQL with Entity Framework Core
 - Auth: JWT + BCrypt password hashing
 - Deployment: Docker + Render-ready configuration
@@ -51,7 +51,7 @@ The project is split into clear layers:
    - Database access and migrations
 
 4. MusicDatabase.Api
-   - Controllers and static web frontend hosting
+   - Controllers, API endpoints, and React frontend hosting
    - Startup configuration, auth setup, HTTPS redirection, and migration bootstrapping
 
 5. MusicDatabase.Contracts
@@ -99,11 +99,18 @@ Render uses double underscores in environment variable names, so the app expects
 
 ```bash
 dotnet restore
-
 dotnet run --project MusicDatabase.Api
 ```
 
-The application automatically applies database migrations on startup and redirects root requests to the search page.
+In a second terminal, run the React development server:
+
+```bash
+cd client
+npm ci
+npm run dev
+```
+
+Vite serves the frontend at `http://localhost:5173` and proxies API requests to the .NET app at `http://localhost:5252`. The application automatically applies database migrations on startup. Docker builds the React app and serves it from the API's `wwwroot` directory.
 
 ## Docker
 
