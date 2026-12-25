@@ -67,7 +67,7 @@ public class TrackController(TrackService tracks, CacheService cache) : Controll
         [FromBody] AddTagOnTrackRequest request)
     {
         var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (Guid.TryParse(userIdStr, out Guid userId))
+        if (!Guid.TryParse(userIdStr, out Guid userId))
             return NotFound("Invalid userId");
 
         if (request.TagName.IsWhiteSpace()) return BadRequest("Empty tag provided");
@@ -93,7 +93,7 @@ public class TrackController(TrackService tracks, CacheService cache) : Controll
         [FromBody] RemoveTagOnTrackRequest request)
     {
         var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (Guid.TryParse(userIdStr, out Guid userId))
+        if (!Guid.TryParse(userIdStr, out Guid userId))
             return NotFound("Invalid userId");
 
         var result = await _tracks.RemoveTagOnTrackAsync(request, userId, ctg);

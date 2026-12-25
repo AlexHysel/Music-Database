@@ -90,7 +90,7 @@ public class AlbumController(AlbumService albums, CacheService cache) : Controll
         [FromBody] AddTagOnAlbumRequest request)
     {
         var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (Guid.TryParse(userIdStr, out Guid userId))
+        if (!Guid.TryParse(userIdStr, out Guid userId))
             return NotFound("Invalid userId");
 
         if (request.TagName.IsWhiteSpace()) return BadRequest("Empty tag provided");
@@ -116,7 +116,7 @@ public class AlbumController(AlbumService albums, CacheService cache) : Controll
         [FromBody] RemoveTagOnAlbumRequest request)
     {
         var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        if (Guid.TryParse(userIdStr, out Guid userId))
+        if (!Guid.TryParse(userIdStr, out Guid userId))
             return NotFound("Invalid userId");
 
         var result = await _albums.RemoveTagOnAlbumAsync(request, userId, ctg);
