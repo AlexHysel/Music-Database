@@ -94,7 +94,8 @@ public class MusicDb : DbContext
         
         // TAGS
         modelBuilder.Entity<Tag>()
-            .HasIndex(t => t.Name);
+            .HasIndex(t => t.Name)
+            .IsUnique();
 
         // TRACK TAG VOTE
         modelBuilder.Entity<TrackTagStats>()
