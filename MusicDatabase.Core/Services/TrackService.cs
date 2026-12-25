@@ -62,7 +62,7 @@ public class TrackService
         return Result<List<TagDetailDTO>>.Ok(tags.Select(t => new TagDetailDTO(t.Tag.Name, t.VoteCount)).ToList());
     }
 
-    public async Task<Result> RemoveTagOnTrackAsync(RemoveTagOnTrackRequest request, CancellationToken ctg = default)
+    public async Task<Result> RemoveTagOnTrackAsync(RemoveTagOnTrackRequest request, Guid userId, CancellationToken ctg = default)
     {
         if (string.IsNullOrWhiteSpace(request.TagName))
             return Result.Validation("Tag.Empty", "Tag name cannot be empty.");
@@ -70,7 +70,7 @@ public class TrackService
         if (!await _manager.Tracks.TrackExistsAsync(request.TrackId, ctg))
             return Result.NotFound("Track.NotFound", "Track not found");
 
-        User? user = await _manager.Users.GetUserAsync(request.UserId, true, ctg);
+        User? user = await _manager.Users.GetUserAsync(userId, true, ctg);
         if (user == null)
             return Result.NotFound("User.NotFound", "User not found");
 
@@ -111,7 +111,7 @@ public class TrackService
         return Result.Ok();
     }
 
-    public async Task<Result> AddTagOnTrackAsync(AddTagOnTrackRequest request, CancellationToken ctg = default)
+    public async Task<Result> AddTagOnTrackAsync(AddTagOnTrackRequest request, Guid userId, CancellationToken ctg = default)
     {
         if (!Tag.ValidateName(request.TagName))
             return Result.Validation("Tag.InvalidName", "Invalid tag name provided");
@@ -119,7 +119,7 @@ public class TrackService
             return Result.NotFound("Track.NotFound", "Track not found.");
 
         var tag = await _manager.Tags.EnsureTagCreatedAsync(request.TagName, ctg);
-        User? user = await _manager.Users.GetUserAsync(request.UserId, true, ctg);
+        User? user = await _manager.Users.GetUserAsync(userId, true, ctg);
         if (user == null)
             return Result.NotFound("User.NotFound", "User not found");
         

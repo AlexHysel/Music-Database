@@ -5,6 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using MusicDatabase.Core.Services;
 using MusicDatabase.Contracts;
 using MusicDatabase.Api;
+using System.Security.Claims;
 
 [ApiController]
 [Route("/[controller]")]
@@ -88,9 +89,13 @@ public class AlbumController(AlbumService albums, CacheService cache) : Controll
         CancellationToken ctg,
         [FromBody] AddTagOnAlbumRequest request)
     {
+        var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (Guid.TryParse(userIdStr, out Guid userId))
+            return NotFound("Invalid userId");
+
         if (request.TagName.IsWhiteSpace()) return BadRequest("Empty tag provided");
 
-        var result = await _albums.AddTagOnAlbumAsync(request, ctg);
+        var result = await _albums.AddTagOnAlbumAsync(request, userId, ctg);
         return result.ToActionResult(this);
     }
 
@@ -110,7 +115,11 @@ public class AlbumController(AlbumService albums, CacheService cache) : Controll
         CancellationToken ctg,
         [FromBody] RemoveTagOnAlbumRequest request)
     {
-        var result = await _albums.RemoveTagOnAlbumAsync(request, ctg);
+        var userIdStr = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (Guid.TryParse(userIdStr, out Guid userId))
+            return NotFound("Invalid userId");
+
+        var result = await _albums.RemoveTagOnAlbumAsync(request, userId, ctg);
         return result.ToActionResult(this);
     }
 

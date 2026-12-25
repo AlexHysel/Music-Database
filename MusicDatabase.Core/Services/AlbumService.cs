@@ -42,12 +42,12 @@ public class AlbumService
         return Result.Ok();
     }
 
-    public async Task<Result> AddTagOnAlbumAsync(AddTagOnAlbumRequest request, CancellationToken ctg = default)
+    public async Task<Result> AddTagOnAlbumAsync(AddTagOnAlbumRequest request, Guid userId, CancellationToken ctg = default)
     {
         if (!await _manager.Albums.AlbumExistsAsync(request.AlbumId, ctg))
             return Result.NotFound("Album.NotFound", "Album with this id does not exist");
 
-        User? user = await _manager.Users.GetUserAsync(request.UserId, true, ctg);
+        User? user = await _manager.Users.GetUserAsync(userId, true, ctg);
         if (user == null) return Result.NotFound("User.NotFound", "User does not exist.");
 
         Tag tag = await _manager.Tags.EnsureTagCreatedAsync(request.TagName);
@@ -82,7 +82,7 @@ public class AlbumService
         return Result<List<string>>.Ok(tags.Select(t => t.Name).ToList());
     }
 
-    public async Task<Result> RemoveTagOnAlbumAsync(RemoveTagOnAlbumRequest request, CancellationToken ctg = default)
+    public async Task<Result> RemoveTagOnAlbumAsync(RemoveTagOnAlbumRequest request, Guid userId, CancellationToken ctg = default)
     {
         if (string.IsNullOrWhiteSpace(request.TagName))
             return Result.Validation("Tag.Empty", "Tag name cannot be empty.");
@@ -90,7 +90,7 @@ public class AlbumService
         if (!await _manager.Albums.AlbumExistsAsync(request.AlbumId, ctg))
             return Result.NotFound("Album.NotFound", "Album not found");
 
-        User? user = await _manager.Users.GetUserAsync(request.UserId, true, ctg);
+        User? user = await _manager.Users.GetUserAsync(userId, true, ctg);
         if (user == null)
             return Result.NotFound("User.NotFound", "User not found");
 

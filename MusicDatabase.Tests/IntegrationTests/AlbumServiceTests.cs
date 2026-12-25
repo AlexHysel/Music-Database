@@ -210,8 +210,8 @@ public class AlbumServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var albumService = new AlbumService(manager);
 
-            var first = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id, user.Id));
-            var second = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id, user.Id));
+            var first = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id), user.Id);
+            var second = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id), user.Id);
 
             Assert.True(first.IsSuccess);
             Assert.False(second.IsSuccess);
@@ -276,10 +276,10 @@ public class AlbumServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var albumService = new AlbumService(manager);
 
-            var add = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id, user.Id));
+            var add = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id), user.Id);
             Assert.True(add.IsSuccess);
 
-            var remove = await albumService.RemoveTagOnAlbumAsync(new RemoveTagOnAlbumRequest("tag", album.Id, user.Id));
+            var remove = await albumService.RemoveTagOnAlbumAsync(new RemoveTagOnAlbumRequest("tag", album.Id), user.Id);
             Assert.True(remove.IsSuccess);
 
             var detail = await albumService.GetAlbumDetailAsync(album.Id);
@@ -314,13 +314,13 @@ public class AlbumServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var albumService = new AlbumService(manager);
 
-            var firstAdd = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id, user.Id));
+            var firstAdd = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id), user.Id);
             Assert.True(firstAdd.IsSuccess);
 
-            var remove = await albumService.RemoveTagOnAlbumAsync(new RemoveTagOnAlbumRequest("tag", album.Id, user.Id));
+            var remove = await albumService.RemoveTagOnAlbumAsync(new RemoveTagOnAlbumRequest("tag", album.Id), user.Id);
             Assert.True(remove.IsSuccess);
 
-            var secondAdd = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id, user.Id));
+            var secondAdd = await albumService.AddTagOnAlbumAsync(new AddTagOnAlbumRequest("tag", album.Id), user.Id);
             Assert.True(secondAdd.IsSuccess);
 
             var detail = await albumService.GetAlbumDetailAsync(album.Id);

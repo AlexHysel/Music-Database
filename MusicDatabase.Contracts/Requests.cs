@@ -54,24 +54,20 @@ public record UpdateArtistRequest(
 
 public record AddTagOnTrackRequest(
     string TagName,
-    Guid TrackId,
-    Guid UserId
+    Guid TrackId
 );
 
 public record AddTagOnAlbumRequest(
     string TagName,
-    Guid AlbumId,
-    Guid UserId
+    Guid AlbumId
 );
 
 public record RemoveTagOnTrackRequest(
     string TagName,
-    Guid TrackId,
-    Guid UserId
+    Guid TrackId
 );
 
 public record RemoveTagOnAlbumRequest(
     string TagName,
-    Guid AlbumId,
-    Guid UserId
+    Guid AlbumId
 );

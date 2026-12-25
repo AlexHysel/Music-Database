@@ -69,8 +69,8 @@ public class TrackServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var service = new TrackService(manager);
 
-            var first = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id, user.Id));
-            var second = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id, user.Id));
+            var first = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id), user.Id);
+            var second = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id), user.Id);
 
             Assert.True(first.IsSuccess);
             Assert.False(second.IsSuccess);
@@ -104,10 +104,10 @@ public class TrackServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var service = new TrackService(manager);
 
-            var add = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id, user.Id));
+            var add = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id), user.Id);
             Assert.True(add.IsSuccess);
 
-            var remove = await service.RemoveTagOnTrackAsync(new RemoveTagOnTrackRequest("tag", track.Id, user.Id));
+            var remove = await service.RemoveTagOnTrackAsync(new RemoveTagOnTrackRequest("tag", track.Id), user.Id);
             Assert.True(remove.IsSuccess);
 
             var detail = await service.GetTrackDetailAsync(track.Id);
@@ -142,13 +142,13 @@ public class TrackServiceTests(PostgresFixture pg)
             var manager = new MusicManager(db);
             var service = new TrackService(manager);
 
-            var firstAdd = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id, user.Id));
+            var firstAdd = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id), user.Id);
             Assert.True(firstAdd.IsSuccess);
 
-            var remove = await service.RemoveTagOnTrackAsync(new RemoveTagOnTrackRequest("tag", track.Id, user.Id));
+            var remove = await service.RemoveTagOnTrackAsync(new RemoveTagOnTrackRequest("tag", track.Id), user.Id);
             Assert.True(remove.IsSuccess);
 
-            var secondAdd = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id, user.Id));
+            var secondAdd = await service.AddTagOnTrackAsync(new AddTagOnTrackRequest("tag", track.Id), user.Id);
             Assert.True(secondAdd.IsSuccess);
 
             var detail = await service.GetTrackDetailAsync(track.Id);
