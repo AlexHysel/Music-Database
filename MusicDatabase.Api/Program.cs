@@ -115,20 +115,6 @@ using (var scope = app.Services.CreateScope())
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.MapGet("/search", async (SearchService search, string searchLine, CacheService cache, CancellationToken ctg) =>
-{
-    string url = "/search/" + searchLine;
-
-    var cachedResult = await cache.GetCachedResult<SearchResultDTO>(url);
-    if (cachedResult == null)
-    {
-        cachedResult = await search.Search(searchLine, ctg);
-        await cache.SetCachedResult(url, cachedResult);
-    }
-
-    return cachedResult;
-});
-
 app.MapFallbackToFile("index.html");
 
 app.Run();
