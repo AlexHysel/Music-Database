@@ -188,7 +188,7 @@ function AuthPage({ signup = false }: { signup?: boolean }) {
     try {
       if (signup) {
         await request(
-          '/signup',
+          'user/signup',
           json('POST', {
             username: data.username,
             password: data.password,
@@ -197,7 +197,7 @@ function AuthPage({ signup = false }: { signup?: boolean }) {
         href('/sign-in');
       } else {
         const result = await request<{ token: string }>(
-          '/login',
+          'user/login',
           json('POST', {
             username: data.username,
             password: data.password,

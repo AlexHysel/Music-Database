@@ -115,8 +115,6 @@ using (var scope = app.Services.CreateScope())
 app.UseSwagger();
 app.UseSwaggerUI();
 
-
-
 app.MapGet("/search", async (SearchService search, string searchLine, CacheService cache, CancellationToken ctg) =>
 {
     string url = "/search/" + searchLine;
@@ -129,32 +127,6 @@ app.MapGet("/search", async (SearchService search, string searchLine, CacheServi
     }
 
     return cachedResult;
-});
-
-app.MapPost("/login", async (UserService users, LogInRequest request, CancellationToken ctg) =>
-{
-    var result = await users.LogInAsync(request.Username, request.Password, ctg);
-    if (result.IsSuccess)
-        return Results.Ok(result.Value);
-    return Results.Unauthorized();
-});
-
-app.MapPost("/signup", async Task<IResult> (UserService users, SignUpRequest request, CancellationToken ctg) =>
-{
-    if (request.Username.Trim().Length is < 3 or > 20)
-        return Results.BadRequest("Username must be between 3 and 20 chars long.");
-    if (request.Username.Trim().ContainsAny([' ', '\n', '\t']))
-        return Results.BadRequest("Username must contain no whitespaces.");
-    if (request.Password.Trim().Length is < 8 or > 30)
-        return Results.BadRequest("Password must be between 8 and 30 chars long.");
-    if (request.Password.Trim().ContainsAny([' ', '\n', '\t']))
-        return Results.BadRequest("Password must contain no whitespaces.");
-    
-    var result = await users.CreateUserAsync(request, ctg);
-    if (result.IsSuccess)
-        return Results.Created();
-    else
-        return Results.Conflict(result.Error.Message);
 });
 
 app.MapFallbackToFile("index.html");
