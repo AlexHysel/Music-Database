@@ -115,6 +115,8 @@ public class TrackService
     {
         if (!Tag.ValidateName(request.TagName))
             return Result.Validation("Tag.InvalidName", "Invalid tag name provided");
+        if (!await _manager.Tracks.TrackExistsAsync(request.TrackId))
+            return Result.NotFound("Track.NotFound", "Track not found.");
 
         var tag = await _manager.Tags.EnsureTagCreatedAsync(request.TagName, ctg);
         User? user = await _manager.Users.GetUserAsync(request.UserId, true, ctg);
